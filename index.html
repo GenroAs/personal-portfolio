@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Портфолио Алима Сыртбаева, студента программной инженерии">
+  <title>Алим Сыртбаев — портфолио</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- 1. Header -->
+  <header class="header" id="top">
+    <a class="logo" href="#top">&lt;Alim/&gt;</a>
+    <nav class="nav" id="nav" aria-label="Главное меню">
+      <ul class="nav__list">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#skills">Навыки</a></li>
+        <li><a href="#education">Образование</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#portfolio">Проекты</a></li>
+        <li><a href="#experience">Опыт</a></li>
+        <li><a href="#testimonials">Отзывы</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">🌙</button>
+    <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">☰</button>
+  </header>
+
+  <main>
+    <!-- 2. Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__text">
+        <p>Привет, я</p>
+        <h1>Сыртбаев Алим Акылбекович</h1>
+        <p class="hero__role">Программная инженерия</p>
+        <p>Создаю веб-приложения, увлекаюсь роботами и алгоритмическими задачами.</p>
+        <a class="btn" href="#portfolio">Мои проекты</a>
+        <a class="btn btn--outline" href="#contact">Связаться</a>
+      </div>
+      <img class="hero__photo" src="assets/images/avatar.jpg" alt="Фото Алима Сыртбаева" width="320" height="320">
+    </section>
+
+    <!-- 3. About -->
+    <section class="section" id="about">
+      <h2>Обо мне</h2>
+      <p>Моя цель — собрать сильное портфолио и вырасти до Junior Backend / Software разработчика.</p>
+      <h3>Образование</h3>
+      <p>КГТУ им. И. Раззакова, бакалавриат «Программная инженерия».</p>
+      <h3>Интересы</h3>
+      <ul>
+        <li>Шахматы</li>
+        <li>Математика</li>
+        <li>Программирование</li>
+        <li>Веб-разработка</li>
+        <li>Роботы и микроконтроллеры</li>
+        <li>Компьютерные игры</li>
+        <li>Алгоритмические задачи</li>
+      </ul>
+    </section>
+
+    <!-- 4. Skills -->
+    <section class="section" id="skills">
+      <h2>Навыки</h2>
+      <div class="grid" id="skillsList"></div>
+    </section>
+
+    <!-- 5. Education -->
+    <section class="section" id="education">
+      <h2>Образование и курсы</h2>
+      <article class="card">
+        <h3>КГТУ им. И. Раззакова</h3>
+        <p>Программная инженерия, профиль «Технология разработки программного обеспечения».</p>
+      </article>
+    </section>
+
+    <!-- 6. Services -->
+    <section class="section" id="services">
+      <h2>Услуги</h2>
+      <div class="grid" id="servicesList"></div>
+    </section>
+
+    <!-- 7. Portfolio -->
+    <section class="section" id="portfolio">
+      <h2>Проекты</h2>
+      <div class="controls">
+        <input type="search" id="search" placeholder="Поиск проекта" aria-label="Поиск проекта">
+        <select id="categoryFilter" aria-label="Категория"><option value="all">Все категории</option></select>
+        <select id="techFilter" aria-label="Технология"><option value="all">Все технологии</option></select>
+        <select id="sort" aria-label="Сортировка">
+          <option value="default">По умолчанию</option>
+          <option value="az">A–Z</option>
+          <option value="za">Z–A</option>
+          <option value="rating">По рейтингу (самооценка)</option>
+          <option value="year">По году</option>
+        </select>
+        <button class="btn btn--outline" id="resetFilters" type="button">Сбросить</button>
+      </div>
+      <p id="counter" aria-live="polite"></p>
+      <p id="projectsStatus" aria-live="polite"></p>
+      <div class="grid" id="projectsList"></div>
+      <button class="btn" id="showMore" type="button">Показать ещё</button>
+    </section>
+
+    <!-- 8. Experience -->
+    <section class="section" id="experience">
+      <h2>Опыт и достижения</h2>
+      <article class="card">
+        <h3>Электронный дневник Genro (2026)</h3>
+        <p>Идея, правила работы, настройка сервисов и тестирование; код написан с помощью ИИ.</p>
+      </article>
+      <article class="card">
+        <h3>«Интеллектуалы XXI века»</h3>
+        <p>2 место на областном этапе с проектами «Рассвет» (2025) и «Краб» (2026).</p>
+      </article>
+    </section>
+
+    <!-- 9. Testimonials -->
+    <section class="section" id="testimonials">
+      <h2>Отзывы (демонстрационные)</h2>
+      <div class="slider" id="slider">
+        <div id="slide"></div>
+        <button type="button" id="prevSlide" aria-label="Предыдущий отзыв">←</button>
+        <span id="slideCounter"></span>
+        <button type="button" id="nextSlide" aria-label="Следующий отзыв">→</button>
+        <div id="dots"></div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section class="section" id="faq">
+      <h2>Частые вопросы</h2>
+      <div id="faqList"></div>
+    </section>
+
+    <!-- 11. Contact -->
+    <section class="section" id="contact">
+      <h2>Связаться со мной</h2>
+      <form class="form" id="contactForm" novalidate>
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" autocomplete="name">
+        <small class="error" data-error="name"></small>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <small class="error" data-error="email"></small>
+
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" placeholder="+996 (___) __-__-__">
+        <small class="error" data-error="phone"></small>
+
+        <label for="service">Услуга</label>
+        <select id="service" name="service"><option value="">Выберите услугу</option></select>
+        <small class="error" data-error="service"></small>
+
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" rows="5" maxlength="500"></textarea>
+        <span id="charCount">0 / 500</span>
+        <small class="error" data-error="message"></small>
+
+        <label><input id="consent" name="consent" type="checkbox"> Согласен на обработку данных</label>
+        <small class="error" data-error="consent"></small>
+
+        <button class="btn" type="submit">Отправить</button>
+        <p id="formResult" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 12. Footer -->
+  <footer class="footer">
+    <p>© 2026 Алим Сыртбаев</p>
+    <a href="https://github.com/GenroAs" target="_blank" rel="noopener">GitHub</a>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+
+  <!-- Модальное окно проекта -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <button type="button" id="modalClose" aria-label="Закрыть">×</button>
+    <img id="modalImage" src="assets/images/krab.jpg" alt="">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDescription"></p>
+    <p id="modalMeta"></p>
+    <a id="modalDemo" target="_blank" rel="noopener">Сайт</a>
+    <a id="modalGithub" target="_blank" rel="noopener">GitHub</a>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
