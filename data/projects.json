@@ -1,0 +1,109 @@
+[
+  {
+    "id": 1,
+    "title": "Genro",
+    "category": "web",
+    "year": 2026,
+    "rating": null,
+    "description": "Электронный дневник учебной группы: расписание с числителем/знаменателем и подгруппами, общие домашние задания с фото, панель старосты. Работает на телефоне как PWA.",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Vercel",
+      "PWA"
+    ],
+    "role": "Концепция и правила работы, подготовка данных, настройка Supabase и Vercel, тестирование. Код написан с помощью ИИ.",
+    "image": "",
+    "demo": "https://gen-ro.vercel.app/",
+    "github": ""
+  },
+  {
+    "id": 2,
+    "title": "Робот «Краб»",
+    "category": "robotics",
+    "year": 2026,
+    "rating": null,
+    "description": "Четырёхногий робот на ESP32 с управлением с телефона по Wi-Fi: «дай лапу», танец, лунная походка, разворот на 360°. 2 место на областном этапе «Интеллектуалы XXI века».",
+    "technologies": [
+      "ESP32",
+      "Wi-Fi",
+      "Сервоприводы"
+    ],
+    "role": "Каркас и подключение компонентов, проект с учителем информатики. Код взят с GitHub.",
+    "image": "assets/images/krab.jpg",
+    "demo": "",
+    "github": ""
+  },
+  {
+    "id": 3,
+    "title": "Умная лампа «Рассвет»",
+    "category": "robotics",
+    "year": 2025,
+    "rating": null,
+    "description": "Настольная лампа с RGB-подсветкой, цифровыми часами и управлением с телефона. 2 место на областном этапе.",
+    "technologies": [
+      "Микроконтроллер",
+      "RGB-матрица",
+      "Wi-Fi"
+    ],
+    "role": "Проект, выполненный вместе с учителем.",
+    "image": "",
+    "demo": "",
+    "github": ""
+  },
+  {
+    "id": 4,
+    "title": "Growing Landing",
+    "category": "web",
+    "year": 2026,
+    "rating": null,
+    "description": "Адаптивный сайт-портфолио: фильтры и сортировка проектов, тёмная тема, FAQ и слайдер отзывов.",
+    "technologies": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Git"
+    ],
+    "role": "Вёрстка, адаптивность, карточки, фильтры и сортировка.",
+    "image": "",
+    "demo": "",
+    "github": "https://github.com/GenroAs/Lab-Growing-Landing"
+  },
+  {
+    "id": 5,
+    "title": "Aurelius",
+    "category": "app",
+    "year": 2026,
+    "rating": null,
+    "description": "Учёт доходов и расходов: графики, напоминания о платежах, экспорт в Excel, облачная синхронизация.",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Recharts",
+      "Firebase"
+    ],
+    "role": "Код создан с помощью ИИ.",
+    "image": "",
+    "demo": "",
+    "github": ""
+  },
+  {
+    "id": 6,
+    "title": "Wynn's Jyrgal & Gulnura",
+    "category": "app",
+    "year": 2026,
+    "rating": null,
+    "description": "Калькулятор товаров и расходов для учёта продаж.",
+    "technologies": [],
+    "role": "",
+    "image": "",
+    "demo": "https://three-tan-96.vercel.app/",
+    "github": ""
+  }
+]
