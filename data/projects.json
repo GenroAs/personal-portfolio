@@ -109,5 +109,21 @@
     "image": "",
     "demo": "https://three-tan-96.vercel.app/",
     "github": ""
+  },
+  {
+    "id": 7,
+    "title": "Камуфляж для World of Tanks Blitz",
+    "category": "design",
+    "year": null,
+    "rating": null,
+    "description": "Эскизы камуфляжа «Кислотный дождь» и «Термограф» для конкурса дизайна. Отбор работы не прошли.",
+    "technologies": [
+      "Photopea",
+      "Дизайн"
+    ],
+    "role": "Участие в конкурсе дизайна камуфляжа.",
+    "image": "",
+    "demo": "",
+    "github": ""
   }
 ]
