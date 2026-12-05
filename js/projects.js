@@ -79,14 +79,6 @@ function sortProjects(items, type = 'default') {
   }
 }
 
-function createLink(url, text) {
-  const link = createElement('a', 'project__link', text);
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener';
-  return link;
-}
-
 // Добавить в избранное или убрать
 function toggleFavorite(id) {
   favorites = favorites.includes(id)
@@ -95,7 +87,7 @@ function toggleFavorite(id) {
   saveData('favorites', favorites);
   renderProjects();
   // возвращаем фокус на то же сердечко
-  list.querySelector(`[data-id="${id}"]`)?.focus();
+  list.querySelector(`.favorite[data-id="${id}"]`)?.focus();
 }
 
 function createFavoriteButton({ id, title }) {
@@ -121,8 +113,9 @@ function createDetailsButton(id) {
   return button;
 }
 
+// На карточке только главное, остальное — в окне «Подробнее»
 function createProjectCard(project) {
-  const { title, description, technologies, year, rating, role, image, demo, github } = project;
+  const { id, title, short, technologies, year, rating, image } = project;
   const card = createElement('article', 'card project');
 
   if (image) {
@@ -138,20 +131,20 @@ function createProjectCard(project) {
 
   card.appendChild(createFavoriteButton(project));
   card.appendChild(createElement('h3', '', title));
-  card.appendChild(createElement('p', '', description));
+  card.appendChild(createElement('p', '', short));
 
   const tags = createElement('div', 'tags');
-  for (const tech of technologies) {
+  technologies.slice(0, 3).forEach((tech) => {
     tags.appendChild(createElement('span', 'tag', tech));
+  });
+  if (technologies.length > 3) {
+    tags.appendChild(createElement('span', 'tag', `+${technologies.length - 3}`));
   }
   card.appendChild(tags);
 
-  if (year) card.appendChild(createElement('p', 'project__meta', `Год: ${year}`));
-  if (rating) card.appendChild(createElement('p', 'project__meta', `★ ${rating} (самооценка)`));
-  if (role) card.appendChild(createElement('p', 'project__meta', role));
-  if (demo) card.appendChild(createLink(demo, 'Сайт'));
-  if (github) card.appendChild(createLink(github, 'GitHub'));
-  card.appendChild(createDetailsButton(project.id));
+  const info = [year, rating && `★ ${rating}`].filter(Boolean).join(' · ');
+  card.appendChild(createElement('p', 'project__meta', info));
+  card.appendChild(createDetailsButton(id));
   return card;
 }
 

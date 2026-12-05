@@ -1,9 +1,12 @@
 // Модальное окно проекта
+import { createElement } from './api.js';
 const modal = document.querySelector('#modal');
 const image = document.querySelector('#modalImage');
 const title = document.querySelector('#modalTitle');
 const description = document.querySelector('#modalDescription');
 const meta = document.querySelector('#modalMeta');
+const features = document.querySelector('#modalFeatures');
+const role = document.querySelector('#modalRole');
 const demoLink = document.querySelector('#modalDemo');
 const githubLink = document.querySelector('#modalGithub');
 
@@ -22,8 +25,15 @@ export function openModal(project) {
   title.textContent = project.title;
   description.textContent = project.description;
 
+  // Список возможностей собираем заново для каждого проекта
+  features.textContent = '';
+  (project.features ?? []).forEach((text) => {
+    features.appendChild(createElement('li', '', text));
+  });
+  role.textContent = project.role ? `Моя роль: ${project.role}` : '';
+
   const year = project.year ? project.year : 'не указан';
-  meta.textContent = `Технологии: ${project.technologies.join(', ')}. Год: ${year}.`;
+  meta.textContent = `Технологии: ${project.technologies.join(', ')}. Год: ${year}. Самооценка: ★ ${project.rating ?? '—'}.`;
 
   setLink(demoLink, project.demo);
   setLink(githubLink, project.github);
