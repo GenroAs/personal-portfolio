@@ -150,3 +150,11 @@ body:has(.modal[open]) { overflow: hidden; }
 [data-theme="light"] .review--main { box-shadow: 0 8px 20px rgba(0, 122, 85, .35); }
 [data-theme="light"] .hero__photo { filter: drop-shadow(0 12px 18px rgba(30, 40, 80, .25)); }
 img.review__avatar { object-fit: cover; }
+/* FAQ */
+.faq__item { margin-bottom: 12px; }
+.faq__item:hover { transform: none; }
+.faq__item--open { border-color: var(--accent); }
+.faq__title { margin: 0; font-size: 1.05rem; }
+.faq__question { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.faq__icon { color: var(--accent); font-size: 1.6rem; line-height: 1; }
+.faq__answer { margin-top: 12px; color: var(--muted); animation: fadeUp .3s ease; }
