@@ -99,3 +99,9 @@ textarea { resize: vertical; }
 .favorite { float: right; margin-top: 10px; background: transparent; border: 0; color: var(--muted); font-size: 1.6rem; cursor: pointer; transition: transform .2s; }
 .favorite:hover { transform: scale(1.2); }
 .favorite--active { color: #ff5c8a; }
+
+/* Кнопка «Подробнее» и окно */
+.project__more { display: block; margin-top: 12px; }
+#modalClose { float: right; }
+.modal h3, .modal p { margin-bottom: 10px; }
+body:has(.modal[open]) { overflow: hidden; }

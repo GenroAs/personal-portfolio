@@ -1,6 +1,7 @@
 // Карточки проектов и кнопка «Показать ещё»
 import { fetchData, createElement } from './api.js';
 import { saveData, loadData, removeData } from './storage.js';
+import { openModal } from './modal.js';
 
 const STEP = 3;
 let projects = [];
@@ -109,6 +110,17 @@ function createFavoriteButton({ id, title }) {
   return button;
 }
 
+function createDetailsButton(id) {
+  const button = createElement('button', 'btn btn--outline project__more', 'Подробнее');
+  button.type = 'button';
+  button.dataset.id = id;
+  button.addEventListener('click', () => {
+    const project = projects.find((item) => item.id === Number(button.dataset.id));
+    if (project) openModal(project);
+  });
+  return button;
+}
+
 function createProjectCard(project) {
   const { title, description, technologies, year, rating, role, image, demo, github } = project;
   const card = createElement('article', 'card project');
@@ -139,6 +151,7 @@ function createProjectCard(project) {
   if (role) card.appendChild(createElement('p', 'project__meta', role));
   if (demo) card.appendChild(createLink(demo, 'Сайт'));
   if (github) card.appendChild(createLink(github, 'GitHub'));
+  card.appendChild(createDetailsButton(project.id));
   return card;
 }
 
