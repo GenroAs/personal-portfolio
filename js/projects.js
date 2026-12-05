@@ -9,6 +9,72 @@ const list = document.querySelector('#projectsList');
 const statusText = document.querySelector('#projectsStatus');
 const counter = document.querySelector('#counter');
 const moreButton = document.querySelector('#showMore');
+const searchInput = document.querySelector('#search');
+const categoryFilter = document.querySelector('#categoryFilter');
+const techFilter = document.querySelector('#techFilter');
+const sortSelect = document.querySelector('#sort');
+const resetButton = document.querySelector('#resetFilters');
+
+// Название категории для пользователя
+function getCategoryName(category) {
+  switch (category) {
+    case 'web': return 'Сайты';
+    case 'app': return 'Веб-приложения';
+    case 'robotics': return 'Робототехника';
+    case 'game': return 'Игры';
+    case 'design': return 'Дизайн';
+    default: return category;
+  }
+}
+
+// Откладывает вызов, пока пользователь печатает
+function debounce(callback, delay = 300) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => callback(...args), delay);
+  };
+}
+
+// Заполняет выпадающий список значениями без повторов
+function fillSelect(select, values, getText = (value) => value) {
+  [...new Set(values)].forEach((value) => {
+    const option = createElement('option', '', getText(value));
+    option.value = value;
+    select.appendChild(option);
+  });
+}
+
+// Поиск, фильтры и сортировка
+function getFilteredProjects() {
+  const query = searchInput.value.trim().toLowerCase();
+  const category = categoryFilter.value;
+  const tech = techFilter.value;
+
+  const found = projects.filter((project) => {
+    const { title, description, technologies } = project;
+    const matchesSearch =
+      title.toLowerCase().includes(query) ||
+      description.toLowerCase().includes(query) ||
+      technologies.some((item) => item.toLowerCase().includes(query));
+    const matchesCategory = category === 'all' || project.category === category;
+    const matchesTech = tech === 'all' || technologies.includes(tech);
+    return matchesSearch && matchesCategory && matchesTech;
+  });
+
+  return sortProjects(found, sortSelect.value);
+}
+
+function sortProjects(items, type = 'default') {
+  const copy = [...items]; // копия, чтобы не менять исходный массив
+  switch (type) {
+    case 'az': return copy.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+    case 'za': return copy.sort((a, b) => b.title.localeCompare(a.title, 'ru'));
+    case 'rating': return copy.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+    case 'year': return copy.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+    default: return copy;
+  }
+}
 
 function createLink(url, text) {
   const link = createElement('a', 'project__link', text);
@@ -19,7 +85,7 @@ function createLink(url, text) {
 }
 
 function createProjectCard(project) {
-  const { title, description, technologies, year, role, image, demo, github } = project;
+  const { title, description, technologies, year, rating, role, image, demo, github } = project;
   const card = createElement('article', 'card project');
 
   if (image) {
@@ -43,6 +109,7 @@ function createProjectCard(project) {
   card.appendChild(tags);
 
   if (year) card.appendChild(createElement('p', 'project__meta', `Год: ${year}`));
+  if (rating) card.appendChild(createElement('p', 'project__meta', `★ ${rating} (самооценка)`));
   if (role) card.appendChild(createElement('p', 'project__meta', role));
   if (demo) card.appendChild(createLink(demo, 'Сайт'));
   if (github) card.appendChild(createLink(github, 'GitHub'));
@@ -50,11 +117,27 @@ function createProjectCard(project) {
 }
 
 function renderProjects() {
-  const shown = projects.slice(0, visibleCount);
+  const found = getFilteredProjects();
+  const shown = found.slice(0, visibleCount);
   list.textContent = '';
   shown.forEach((project) => list.appendChild(createProjectCard(project)));
-  counter.textContent = `Всего: ${projects.length}, показано: ${shown.length}`;
-  moreButton.hidden = shown.length >= projects.length;
+  counter.textContent = `Всего: ${projects.length}, найдено: ${found.length}, показано: ${shown.length}`;
+  statusText.textContent = found.length ? '' : 'Ничего не найдено. Измените запрос или нажмите «Сбросить».';
+  moreButton.hidden = shown.length >= found.length;
+}
+
+// После изменения фильтров начинаем показ сначала
+function applyFilters() {
+  visibleCount = STEP;
+  renderProjects();
+}
+
+function resetFilters() {
+  searchInput.value = '';
+  categoryFilter.value = 'all';
+  techFilter.value = 'all';
+  sortSelect.value = 'default';
+  applyFilters();
 }
 
 async function loadProjects() {
@@ -62,7 +145,8 @@ async function loadProjects() {
   moreButton.hidden = true;
   try {
     projects = await fetchData('data/projects.json');
-    statusText.textContent = projects.length ? '' : 'Проектов пока нет.';
+    fillSelect(categoryFilter, projects.map((project) => project.category), getCategoryName);
+    fillSelect(techFilter, projects.flatMap((project) => project.technologies));
     renderProjects();
   } catch (error) {
     console.error(error);
@@ -79,5 +163,10 @@ export function initProjects() {
     visibleCount += STEP;
     renderProjects();
   });
+  searchInput.addEventListener('input', debounce(applyFilters));
+  [categoryFilter, techFilter, sortSelect].forEach((select) => {
+    select.addEventListener('change', applyFilters);
+  });
+  resetButton.addEventListener('click', resetFilters);
   loadProjects();
 }
