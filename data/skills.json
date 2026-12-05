@@ -1,0 +1,44 @@
+[
+  {
+    "name": "HTML",
+    "icon": "🧱",
+    "level": 90,
+    "description": "Семантическая разметка и формы"
+  },
+  {
+    "name": "CSS",
+    "icon": "🎨",
+    "level": 70,
+    "description": "Flexbox, Grid, адаптивность"
+  },
+  {
+    "name": "JavaScript",
+    "icon": "⚡",
+    "level": 60,
+    "description": "DOM, события, модули"
+  },
+  {
+    "name": "Python",
+    "icon": "🐍",
+    "level": 80,
+    "description": "Скрипты и решение задач"
+  },
+  {
+    "name": "C++",
+    "icon": "⚙️",
+    "level": 40,
+    "description": "Основы и алгоритмы"
+  },
+  {
+    "name": "Git",
+    "icon": "🌿",
+    "level": 70,
+    "description": "Версии проекта и GitHub"
+  },
+  {
+    "name": "VS Code",
+    "icon": "💻",
+    "level": 90,
+    "description": "Основной редактор"
+  }
+]
