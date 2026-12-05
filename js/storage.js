@@ -3,6 +3,10 @@ export function saveData(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+export function removeData(key) {
+  localStorage.removeItem(key);
+}
+
 export function loadData(key, fallback = null) {
   try {
     const raw = localStorage.getItem(key);

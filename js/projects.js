@@ -1,9 +1,11 @@
 // Карточки проектов и кнопка «Показать ещё»
 import { fetchData, createElement } from './api.js';
+import { saveData, loadData, removeData } from './storage.js';
 
 const STEP = 3;
 let projects = [];
 let visibleCount = STEP;
+let favorites = loadData('favorites', []); // id избранных проектов
 
 const list = document.querySelector('#projectsList');
 const statusText = document.querySelector('#projectsStatus');
@@ -84,6 +86,29 @@ function createLink(url, text) {
   return link;
 }
 
+// Добавить в избранное или убрать
+function toggleFavorite(id) {
+  favorites = favorites.includes(id)
+    ? favorites.filter((item) => item !== id)
+    : [...favorites, id];
+  saveData('favorites', favorites);
+  renderProjects();
+  // возвращаем фокус на то же сердечко
+  list.querySelector(`[data-id="${id}"]`)?.focus();
+}
+
+function createFavoriteButton({ id, title }) {
+  const isFavorite = favorites.includes(id);
+  const button = createElement('button', 'favorite', isFavorite ? '♥' : '♡');
+  button.type = 'button';
+  button.dataset.id = id;
+  button.classList.toggle('favorite--active', isFavorite);
+  button.setAttribute('aria-pressed', String(isFavorite));
+  button.setAttribute('aria-label', `Избранное: ${title}`);
+  button.addEventListener('click', () => toggleFavorite(id));
+  return button;
+}
+
 function createProjectCard(project) {
   const { title, description, technologies, year, rating, role, image, demo, github } = project;
   const card = createElement('article', 'card project');
@@ -99,6 +124,7 @@ function createProjectCard(project) {
     card.appendChild(createElement('div', 'project__image project__image--empty', title[0]));
   }
 
+  card.appendChild(createFavoriteButton(project));
   card.appendChild(createElement('h3', '', title));
   card.appendChild(createElement('p', '', description));
 
@@ -121,13 +147,37 @@ function renderProjects() {
   const shown = found.slice(0, visibleCount);
   list.textContent = '';
   shown.forEach((project) => list.appendChild(createProjectCard(project)));
-  counter.textContent = `Всего: ${projects.length}, найдено: ${found.length}, показано: ${shown.length}`;
+  counter.textContent = `Всего: ${projects.length}, найдено: ${found.length}, показано: ${shown.length}, в избранном: ${favorites.length}`;
   statusText.textContent = found.length ? '' : 'Ничего не найдено. Измените запрос или нажмите «Сбросить».';
   moreButton.hidden = shown.length >= found.length;
 }
 
 // После изменения фильтров начинаем показ сначала
+function saveFilters() {
+  saveData('filters', {
+    query: searchInput.value,
+    category: categoryFilter.value,
+    tech: techFilter.value,
+  });
+  saveData('sort', sortSelect.value);
+}
+
+// Выбирает сохранённое значение, если такой пункт ещё есть
+function setSelect(select, value) {
+  const exists = [...select.options].some((option) => option.value === value);
+  if (exists) select.value = value;
+}
+
+function restoreFilters() {
+  const { query = '', category = 'all', tech = 'all' } = loadData('filters', {});
+  searchInput.value = query;
+  setSelect(categoryFilter, category);
+  setSelect(techFilter, tech);
+  setSelect(sortSelect, loadData('sort', 'default'));
+}
+
 function applyFilters() {
+  saveFilters();
   visibleCount = STEP;
   renderProjects();
 }
@@ -137,7 +187,10 @@ function resetFilters() {
   categoryFilter.value = 'all';
   techFilter.value = 'all';
   sortSelect.value = 'default';
-  applyFilters();
+  removeData('filters');
+  removeData('sort');
+  visibleCount = STEP;
+  renderProjects();
 }
 
 async function loadProjects() {
@@ -147,6 +200,7 @@ async function loadProjects() {
     projects = await fetchData('data/projects.json');
     fillSelect(categoryFilter, projects.map((project) => project.category), getCategoryName);
     fillSelect(techFilter, projects.flatMap((project) => project.technologies));
+    restoreFilters();
     renderProjects();
   } catch (error) {
     console.error(error);

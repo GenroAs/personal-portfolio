@@ -94,3 +94,8 @@ textarea { resize: vertical; }
 .project__meta { font-size: .9rem; color: var(--muted); }
 .project__link { display: inline-block; margin: 8px 16px 0 0; }
 #showMore { display: block; margin: 24px auto 0; }
+
+/* Избранное */
+.favorite { float: right; margin-top: 10px; background: transparent; border: 0; color: var(--muted); font-size: 1.6rem; cursor: pointer; transition: transform .2s; }
+.favorite:hover { transform: scale(1.2); }
+.favorite--active { color: #ff5c8a; }
