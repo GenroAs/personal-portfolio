@@ -107,3 +107,46 @@ textarea { resize: vertical; }
 body:has(.modal[open]) { overflow: hidden; }
 #modalFeatures { margin-bottom: 12px; }
 .modal { max-height: 90vh; overflow-y: auto; }
+
+/* Слайдер */
+.slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 6px; padding: 0; background: transparent; text-align: center; }
+#slide { grid-column: 2; grid-row: 1; overflow: hidden; padding: 20px 14px 32px; min-height: 280px; }
+.track { display: flex; align-items: stretch; gap: 20px; }
+.review { flex: 0 0 calc((100% - (var(--count) - 1) * 20px) / var(--count)); min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 22px; text-align: left; background: var(--surface); border: 2px solid var(--border); border-radius: 18px; }
+.review--main { border-color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent); }
+.review__head { display: flex; align-items: center; gap: 12px; }
+.review__head h3 { margin: 0; font-size: 1rem; }
+.review__avatar { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; font-weight: 700; color: #fff; background: linear-gradient(135deg, #7a5cff, #14705a); }
+.review__service { font-size: .85rem; color: var(--accent); }
+.review__text { flex: 1; font-style: italic; }
+.review__text::before { content: "“"; display: block; height: 28px; font-size: 3rem; line-height: 1; color: var(--accent); }
+.stars { color: #e69500; font-size: 1.2rem; letter-spacing: 3px; }
+#prevSlide, #nextSlide { grid-row: 1; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 50%; font-size: 1.2rem; background: var(--surface); color: var(--accent); cursor: pointer; transition: transform .2s; }
+#prevSlide { grid-column: 1; }
+#nextSlide { grid-column: 3; }
+#prevSlide:hover, #nextSlide:hover { transform: scale(1.12); border-color: var(--accent); }
+#slideCounter { grid-column: 1 / -1; color: var(--muted); }
+#dots { grid-column: 1 / -1; display: flex; justify-content: center; gap: 8px; }
+.slider .dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 10px; background: var(--muted); cursor: pointer; transition: width .3s; }
+.slider .dot--active { width: 32px; background: var(--accent); }
+@media (max-width: 767px) {
+  #slide { grid-column: 1 / -1; padding: 16px 8px 28px; }
+  #prevSlide, #nextSlide { grid-row: 2; }
+  #prevSlide { grid-column: 1; }
+  #nextSlide { grid-column: 3; }
+  #slideCounter { grid-column: 2; grid-row: 2; }
+}
+
+/* Тени в светлой теме */
+[data-theme="light"] .card,
+[data-theme="light"] .review,
+[data-theme="light"] .modal,
+[data-theme="light"] #prevSlide,
+[data-theme="light"] #nextSlide,
+[data-theme="light"] .theme-toggle,
+[data-theme="light"] .burger { box-shadow: 0 6px 16px rgba(30, 40, 80, .14); }
+[data-theme="light"] .card:hover { box-shadow: 0 14px 28px rgba(30, 40, 80, .22); }
+[data-theme="light"] .btn:hover { box-shadow: 0 8px 20px rgba(0, 90, 62, .3); }
+[data-theme="light"] .review--main { box-shadow: 0 8px 20px rgba(0, 122, 85, .35); }
+[data-theme="light"] .hero__photo { filter: drop-shadow(0 12px 18px rgba(30, 40, 80, .25)); }
+img.review__avatar { object-fit: cover; }
