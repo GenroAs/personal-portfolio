@@ -1,0 +1,82 @@
+/* Переменные: тёмная тема по умолчанию */
+:root {
+  --bg: #0b0d12;
+  --surface: #141821;
+  --text: #e8ecf4;
+  --muted: #98a2b8;
+  --accent: #39ffb6;
+  --accent-2: #7a5cff;
+  --border: #252b38;
+  --on-accent: #07120e;
+  --radius: 14px;
+}
+/* Светлая тема: включит JavaScript */
+[data-theme="light"] {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #141821;
+  --muted: #566077;
+  --accent: #007a55;
+  --accent-2: #5b3fd6;
+  --border: #dde2ec;
+  --on-accent: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration: none; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.15; }
+h2 { font-size: 2rem; margin-bottom: 24px; }
+h2::after { content: ""; display: block; width: 56px; height: 4px; margin-top: 6px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+h3 { margin: 12px 0 6px; }
+ul { padding-left: 20px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; padding: 14px 5%; background: var(--bg); border-bottom: 1px solid var(--border); }
+.logo { font: bold 1.3rem Consolas, monospace; margin-right: auto; }
+.nav__list { display: flex; gap: 18px; list-style: none; padding: 0; }
+.nav a { color: var(--muted); transition: color .2s; }
+.nav a:hover { color: var(--accent); }
+.theme-toggle, .burger { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 6px 12px; cursor: pointer; font-size: 1rem; }
+.burger { display: none; }
+
+/* Секции */
+.hero, .section { max-width: 1140px; margin: 0 auto; padding: 72px 24px; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 80vh; }
+.hero__text { max-width: 640px; }
+.hero__text p { color: var(--muted); margin: 10px 0; }
+.hero__text .hero__role { color: var(--accent); font-size: 1.3rem; }
+.hero__photo { width: 320px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--accent); box-shadow: 0 0 40px rgba(57, 255, 182, .3); }
+
+/* Кнопки */
+.btn { display: inline-block; margin: 8px 8px 0 0; padding: 11px 22px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 600 1rem inherit; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(57, 255, 182, .25); }
+.btn--outline { background: transparent; color: var(--accent); }
+
+/* Карточки и сетка */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: transform .25s, border-color .25s; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.section > .card { margin-bottom: 16px; }
+
+/* Поля */
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.controls .btn { margin: 0; }
+input, select, textarea { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.form { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
+.form .btn { align-self: flex-start; }
+textarea { resize: vertical; }
+.error { color: #ff6b81; min-height: 1em; }
+#charCount { color: var(--muted); font-size: .85rem; align-self: flex-end; }
+
+/* Слайдер, футер, модальное окно */
+.slider { background: var(--surface); border-radius: var(--radius); padding: 24px; text-align: center; }
+.slider button, #modalClose { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 32px 24px; border-top: 1px solid var(--border); }
+.modal { margin: auto; width: min(560px, 92%); background: var(--surface); color: var(--text); border: 1px solid var(--accent); border-radius: var(--radius); padding: 20px; }
+.modal::backdrop { background: rgba(0, 0, 0, .7); }
+.modal img { max-height: 320px; width: 100%; object-fit: cover; margin-top: 12px; border-radius: 10px; }
+.modal a { margin-right: 16px; }
