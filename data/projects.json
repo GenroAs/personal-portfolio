@@ -4,7 +4,7 @@
     "title": "Genro",
     "category": "web",
     "year": 2026,
-    "rating": null,
+    "rating": 5,
     "description": "Электронный дневник учебной группы: расписание с числителем/знаменателем и подгруппами, общие домашние задания с фото, панель старосты. Работает на телефоне как PWA.",
     "technologies": [
       "React",
@@ -26,7 +26,7 @@
     "title": "Робот «Краб»",
     "category": "robotics",
     "year": 2026,
-    "rating": null,
+    "rating": 4.5,
     "description": "Четырёхногий робот на ESP32 с управлением с телефона по Wi-Fi: «дай лапу», танец, лунная походка, разворот на 360°. 2 место на областном этапе «Интеллектуалы XXI века».",
     "technologies": [
       "ESP32",
@@ -43,7 +43,7 @@
     "title": "Умная лампа «Рассвет»",
     "category": "robotics",
     "year": 2025,
-    "rating": null,
+    "rating": 4.8,
     "description": "Настольная лампа с RGB-подсветкой, цифровыми часами и управлением с телефона. 2 место на областном этапе.",
     "technologies": [
       "Arduino",
@@ -60,7 +60,7 @@
     "title": "Growing Landing",
     "category": "web",
     "year": 2026,
-    "rating": null,
+    "rating": 4.4,
     "description": "Адаптивный сайт-портфолио: фильтры и сортировка проектов, тёмная тема, FAQ и слайдер отзывов.",
     "technologies": [
       "HTML5",
@@ -78,7 +78,7 @@
     "title": "Aurelius",
     "category": "app",
     "year": 2026,
-    "rating": null,
+    "rating": 3.8,
     "description": "Учёт доходов и расходов: графики, напоминания о платежах, экспорт в Excel, облачная синхронизация.",
     "technologies": [
       "React",
@@ -98,7 +98,7 @@
     "title": "Wynn's Jyrgal & Gulnura",
     "category": "app",
     "year": 2026,
-    "rating": null,
+    "rating": 4,
     "description": "Учёт товаров и расходов: цены приёма и продажи, розничная цена, количество, категории, общий отчёт, импорт и экспорт товаров в Excel.",
     "technologies": [
       "TypeScript",
@@ -115,7 +115,7 @@
     "title": "Камуфляж для World of Tanks Blitz",
     "category": "design",
     "year": null,
-    "rating": null,
+    "rating": 3.5,
     "description": "Эскизы камуфляжа «Кислотный дождь» и «Термограф» для конкурса дизайна. Отбор работы не прошли.",
     "technologies": [
       "Photopea",
@@ -125,5 +125,22 @@
     "image": "",
     "demo": "",
     "github": ""
+  },
+  {
+    "id": 8,
+    "title": "Корни Глубин",
+    "category": "game",
+    "year": 2026,
+    "rating": 4.1,
+    "description": "Браузерный 2D-рогалик: игрок управляет корнями дерева, которые пробиваются к воде, мутируют и окружают подземных вредителей петлёй. Игра доделана.",
+    "technologies": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Web Audio API"
+    ],
+    "role": "Игровая механика, баланс, отмирание ветвей, процедурный мир с туманом войны. Код написан с помощью ИИ.",
+    "image": "assets/images/roots.jpg",
+    "demo": "",
+    "github": "https://github.com/GenroAs/First_Game"
   }
 ]
