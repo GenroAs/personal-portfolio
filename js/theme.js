@@ -10,7 +10,7 @@ export function initTheme() {
   };
 
   // При загрузке берём сохранённую тему
-  applyTheme(loadData('theme', 'light'));
+  applyTheme(loadData('theme', 'dark'));
 
   button.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
