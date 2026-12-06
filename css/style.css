@@ -158,3 +158,9 @@ img.review__avatar { object-fit: cover; }
 .faq__question { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .faq__icon { color: var(--accent); font-size: 1.6rem; line-height: 1; }
 .faq__answer { margin-top: 12px; color: var(--muted); animation: fadeUp .3s ease; }
+/* Форма */
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #ff6b81; }
+.counter--limit { color: #ff6b81; }
+#formResult { margin-top: 10px; color: var(--accent); }
+.form label { margin-top: 8px; }
+.contact__links { margin-bottom: 20px; color: var(--muted); }
