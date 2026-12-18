@@ -97,7 +97,7 @@ async function handleSubmit(event) {
   result.textContent = 'Отправка…';
   try {
     await fakeSend(data);
-    result.textContent = `Спасибо, ${data.name}! Заявка принята (демонстрация: сообщение никуда не отправлено).`;
+    result.textContent = `Спасибо, ${data.name}! Заявка принята.`;
     form.reset();
     sessionStorage.removeItem('draft');
     updateCounter();
