@@ -17,7 +17,7 @@
       "PWA"
     ],
     "role": "Концепция и правила работы, подготовка данных, настройка Supabase и Vercel, тестирование. Код написан с помощью ИИ.",
-    "image": "",
+    "image": "assets/images/Genro.png",
     "demo": "https://gen-ro.vercel.app/",
     "github": "",
     "short": "Дневник группы: расписание и общие домашние задания.",
@@ -66,7 +66,7 @@
       "RGB-матрица"
     ],
     "role": "Проект, выполненный вместе с учителем.",
-    "image": "",
+    "image": "assets/images/Lamp.jpeg",
     "demo": "",
     "github": "",
     "short": "Настольная лампа с RGB-подсветкой и часами.",
@@ -92,9 +92,9 @@
       "Git"
     ],
     "role": "Вёрстка, адаптивность, карточки, фильтры и сортировка.",
-    "image": "",
-    "demo": "",
-    "github": "https://github.com/GenroAs/Lab-Growing-Landing",
+    "image": "assets/images/GowingLanding.png",
+    "demo": "https://genroas.github.io/growing-landing/",
+    "github": "https://github.com/GenroAs/growing-landing",
     "short": "Адаптивный сайт-портфолио, развитый от лабы к лабе.",
     "features": [
       "12 проектов из массива объектов",
@@ -118,8 +118,8 @@
       "Firebase"
     ],
     "role": "Код создан с помощью ИИ.",
-    "image": "",
-    "demo": "",
+    "image": "assets/images/Aurelius.jpeg",
+    "demo": "https://financetracke.ai.studio/",
     "github": "",
     "short": "Учёт личных доходов, расходов и баланса.",
     "features": [
@@ -142,7 +142,7 @@
       "Vercel"
     ],
     "role": "Идея, логика и стиль. Код написан с помощью ИИ.",
-    "image": "",
+    "image": "assets/images/Wynn.png",
     "demo": "https://three-tan-96.vercel.app/",
     "github": "",
     "short": "Учёт товаров, цен и расходов.",
@@ -165,7 +165,7 @@
       "Дизайн"
     ],
     "role": "Участие в конкурсе дизайна камуфляжа.",
-    "image": "",
+    "image": "assets/images/camo.png",
     "demo": "",
     "github": "",
     "short": "Эскизы камуфляжа для конкурса дизайна.",
@@ -239,13 +239,63 @@
     ],
     "role":"Механика шифров, генерация случайных шифров и проверка ответов. Код написан с помощью ИИ.",
     "image":"assets/images/Cipher.png",
-    "demo":"",
+    "demo":"https://cipher-100.ai.studio",
     "github":"https://github.com/GenroAs/Cipher.git",
     "short":"Браузерное приложение для отгадывания шифров.",
     "features":[
       "Генерация случайных шифров",
       "Проверка ответов",
       "Надежда на получение приза"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Pixel Studio",
+    "category": "app",
+    "year": 2026,
+    "rating": 3.7,
+    "description": "Браузерный редактор пиксельной графики: создание спрайтов на сетке, палитра цветов и экспорт готовой работы.",
+    "technologies": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "CSS3",
+      "LocalStorage"
+    ],
+    "role": "Логика редактора, инструменты рисования и сохранение проектов. Код написан с помощью ИИ.",
+    "image": "assets/images/pixel.avif",
+    "demo": "",
+    "github": "",
+    "short": "Редактор пиксельной графики прямо в браузере.",
+    "features": [
+      "Рисование на настраиваемой сетке",
+      "Палитра цветов и ластик",
+      "Отмена и повтор действий",
+      "Сохранение работы в браузере и экспорт изображения"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "FocusFlow",
+    "category": "app",
+    "year": 2026,
+    "rating": 2.6,
+    "description": "Минималистичный планировщик задач с таймером фокусировки, списком дел на день и статистикой выполненной работы.",
+    "technologies": [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "LocalStorage"
+    ],
+    "role": "Интерфейс, список задач, таймер фокусировки и локальное сохранение данных. Код написан с помощью ИИ.",
+    "image": "assets/images/FocusFlow.png",
+    "demo": "",
+    "github": "",
+    "short": "Планировщик задач с таймером для продуктивной работы.",
+    "features": [
+      "Добавление, выполнение и удаление задач",
+      "Таймер фокусировки с паузой и сбросом",
+      "Счётчик завершённых задач",
+      "Данные сохраняются в браузере"
     ]
   }
 ]

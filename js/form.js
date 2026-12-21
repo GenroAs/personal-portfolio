@@ -1,6 +1,3 @@
-// Форма обратной связи: проверки, маска телефона, черновик, имитация отправки
-import { saveData, loadData, removeData } from './storage.js';
-
 const form = document.querySelector('#contactForm');
 const result = document.querySelector('#formResult');
 const counter = document.querySelector('#charCount');
