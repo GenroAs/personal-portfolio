@@ -73,6 +73,7 @@ function sortProjects(items, type = 'default') {
   switch (type) {
     case 'az': return copy.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
     case 'za': return copy.sort((a, b) => b.title.localeCompare(a.title, 'ru'));
+    case 'favorites': return copy.filter((project) => favorites.includes(project.id));
     case 'rating': return copy.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
     case 'year': return copy.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
     default: return copy;
@@ -154,7 +155,9 @@ function renderProjects() {
   list.textContent = '';
   shown.forEach((project) => list.appendChild(createProjectCard(project)));
   counter.textContent = `Всего: ${projects.length}, найдено: ${found.length}, показано: ${shown.length}, в избранном: ${favorites.length}`;
-  statusText.textContent = found.length ? '' : 'Ничего не найдено. Измените запрос или нажмите «Сбросить».';
+  statusText.textContent = found.length ? '': sortSelect.value === 'favorites' 
+    ? 'В избранном пока ничего нет. Нажмите ♡ на карточке.'
+    : 'Ничего не найдено. Измените запрос или нажмите «Сбросить».';
   moreButton.hidden = shown.length >= found.length;
 }
 
