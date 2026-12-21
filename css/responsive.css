@@ -22,3 +22,14 @@
   h1 { font-size: 1.8rem; }
 }
 @media (max-width: 480px) { h2 { font-size: 1.5rem; overflow-wrap: anywhere; } }
+
+/* Планшет: фильтры в две ровные строки по три элемента */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .controls { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .controls .btn { width: 100%; }
+}
+/* Телефон: фильтры друг под другом */
+@media (max-width: 767px) {
+  .controls { flex-wrap: wrap; }
+  .controls > * { flex: 1 1 100%; }
+}

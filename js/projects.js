@@ -7,6 +7,7 @@ const STEP = 3;
 let projects = [];
 let visibleCount = STEP;
 let favorites = loadData('favorites', []); // id избранных проектов
+let showFavoritesOnly = false; // показывать только избранное
 
 const list = document.querySelector('#projectsList');
 const statusText = document.querySelector('#projectsStatus');
@@ -17,6 +18,7 @@ const categoryFilter = document.querySelector('#categoryFilter');
 const techFilter = document.querySelector('#techFilter');
 const sortSelect = document.querySelector('#sort');
 const resetButton = document.querySelector('#resetFilters');
+const favoritesButton = document.querySelector('#favoritesOnly');
 
 // Название категории для пользователя
 function getCategoryName(category) {
@@ -62,7 +64,8 @@ function getFilteredProjects() {
       technologies.some((item) => item.toLowerCase().includes(query));
     const matchesCategory = category === 'all' || project.category === category;
     const matchesTech = tech === 'all' || technologies.includes(tech);
-    return matchesSearch && matchesCategory && matchesTech;
+    const matchesFavorite = !showFavoritesOnly || favorites.includes(project.id);
+    return matchesSearch && matchesCategory && matchesTech && matchesFavorite;
   });
 
   return sortProjects(found, sortSelect.value);
@@ -73,7 +76,6 @@ function sortProjects(items, type = 'default') {
   switch (type) {
     case 'az': return copy.sort((a, b) => a.title.localeCompare(b.title, 'ru'));
     case 'za': return copy.sort((a, b) => b.title.localeCompare(a.title, 'ru'));
-    case 'favorites': return copy.filter((project) => favorites.includes(project.id));
     case 'rating': return copy.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
     case 'year': return copy.sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
     default: return copy;
@@ -149,15 +151,25 @@ function createProjectCard(project) {
   return card;
 }
 
+// Вид кнопки «Избранное»: нажата или нет
+function updateFavoritesButton() {
+  favoritesButton.setAttribute('aria-pressed', String(showFavoritesOnly));
+  favoritesButton.classList.toggle('btn--active', showFavoritesOnly);
+  favoritesButton.textContent = showFavoritesOnly ? '♥ Избранное' : '♡ Избранное';
+}
+
 function renderProjects() {
   const found = getFilteredProjects();
   const shown = found.slice(0, visibleCount);
   list.textContent = '';
   shown.forEach((project) => list.appendChild(createProjectCard(project)));
   counter.textContent = `Всего: ${projects.length}, найдено: ${found.length}, показано: ${shown.length}, в избранном: ${favorites.length}`;
-  statusText.textContent = found.length ? '': sortSelect.value === 'favorites' 
-    ? 'В избранном пока ничего нет. Нажмите ♡ на карточке.'
-    : 'Ничего не найдено. Измените запрос или нажмите «Сбросить».';
+  statusText.textContent = found.length
+    ? ''
+    : showFavoritesOnly && favorites.length === 0
+      ? 'В избранном пока ничего нет. Нажмите ♡ на карточке.'
+      : 'Ничего не найдено. Измените запрос или нажмите «Сбросить».';
+  updateFavoritesButton();
   moreButton.hidden = shown.length >= found.length;
 }
 
@@ -167,6 +179,7 @@ function saveFilters() {
     query: searchInput.value,
     category: categoryFilter.value,
     tech: techFilter.value,
+    favoritesOnly: showFavoritesOnly,
   });
   saveData('sort', sortSelect.value);
 }
@@ -178,7 +191,8 @@ function setSelect(select, value) {
 }
 
 function restoreFilters() {
-  const { query = '', category = 'all', tech = 'all' } = loadData('filters', {});
+  const { query = '', category = 'all', tech = 'all', favoritesOnly = false } = loadData('filters', {});
+  showFavoritesOnly = favoritesOnly;
   searchInput.value = query;
   setSelect(categoryFilter, category);
   setSelect(techFilter, tech);
@@ -196,6 +210,7 @@ function resetFilters() {
   categoryFilter.value = 'all';
   techFilter.value = 'all';
   sortSelect.value = 'default';
+  showFavoritesOnly = false;
   removeData('filters');
   removeData('sort');
   visibleCount = STEP;
@@ -229,6 +244,10 @@ export function initProjects() {
   searchInput.addEventListener('input', debounce(applyFilters));
   [categoryFilter, techFilter, sortSelect].forEach((select) => {
     select.addEventListener('change', applyFilters);
+  });
+  favoritesButton.addEventListener('click', () => {
+    showFavoritesOnly = !showFavoritesOnly;
+    applyFilters();
   });
   resetButton.addEventListener('click', resetFilters);
   loadProjects();

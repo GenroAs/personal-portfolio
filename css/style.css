@@ -62,8 +62,10 @@ ul { padding-left: 20px; }
 .section > .card { margin-bottom: 16px; }
 
 /* Поля */
-.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-.controls .btn { margin: 0; }
+.controls { display: flex; flex-wrap: nowrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.controls input, .controls select { flex: 1 1 0; min-width: 0; text-overflow: ellipsis; }
+.controls #search { flex-grow: 1.4; }
+.controls .btn { flex: none; margin: 0; padding: 10px 16px; white-space: nowrap; }
 input, select, textarea { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); }
 .form { display: flex; flex-direction: column; gap: 6px; max-width: 560px; }
@@ -164,3 +166,5 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 #formResult { margin-top: 10px; color: var(--accent); }
 .form label { margin-top: 8px; }
 .contact__links { margin-bottom: 20px; color: var(--muted); }
+/* Кнопка «Избранное» во включённом состоянии */
+.btn--active { background: var(--accent); color: var(--on-accent); }
