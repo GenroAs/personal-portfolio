@@ -262,7 +262,7 @@
       "LocalStorage"
     ],
     "role": "Логика редактора, инструменты рисования и сохранение проектов. Код написан с помощью ИИ.",
-    "image": "assets/images/pixel.png",
+    "image": "assets/images/Pixel.png",
     "demo": "",
     "github": "",
     "short": "Редактор пиксельной графики прямо в браузере.",
